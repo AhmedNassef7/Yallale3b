@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>يلا لعب | YallaLe3b</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mute:#6b6b6b;--line:#e6d8d8;--soft:#fbf1f1;--red:#d0111f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150508;--fg:#fff;--mute:#b7a0a3;--line:#3a1c20;--soft:#220a0e;--red:#e32432;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#150508;--fg:#fff;--mute:#b7a0a3;--line:#3a1c20;--soft:#220a0e;--red:#e32432;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3,.logo{font-family:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0;line-height:1.2}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{border-bottom:3px solid var(--red)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:24px;font-weight:700;text-decoration:none;color:var(--red);display:flex;align-items:center;gap:8px}
+.logo svg{width:22px;height:26px}
+nav a{color:var(--mute);text-decoration:none;margin-inline-start:6px;font-size:15px;font-weight:500;padding:6px 14px;border-radius:999px}
+nav a[aria-current="page"]{background:var(--red);color:#fff}
+.page{display:none}.page.on{display:block}
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding-top:56px;padding-bottom:64px;position:relative}
+.hero:after{content:"";position:absolute;inset:0 auto 0 -80px;width:120px;background:#fff;opacity:.12;transform:skewX(-14deg)}
+.hero h1{font-size:clamp(40px,10vw,80px);font-weight:700;max-width:12ch}
+.hero p{max-width:46ch;font-size:18px;margin:20px 0 28px;opacity:.92}
+.crest{position:absolute;inset-inline-end:20px;top:40px;width:150px;opacity:.95}
+@media (max-width:640px){.crest{width:84px;top:20px}}
+.btn{font:600 16px "IBM Plex Sans Arabic",Tahoma,sans-serif;background:var(--red);color:#fff;border:2px solid var(--red);border-radius:999px;padding:11px 24px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--red)}
+.hero .btn{background:#fff;color:var(--red);border-color:#fff}
+.hero .btn.ghost{background:transparent;color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible,nav a:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:52px 0}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,6vw,40px);margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 26px}
+.chips{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.chip{font:500 15px "IBM Plex Sans Arabic",Tahoma,sans-serif;background:none;color:var(--fg);border:1.5px solid var(--line);border-radius:999px;padding:6px 16px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--red);color:#fff;border-color:var(--red)}
+.list{display:grid;gap:14px}
+.match{border:1.5px solid var(--line);border-inline-start:8px solid var(--red);border-radius:14px;padding:18px 20px;display:grid;gap:12px}
+.match .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.match h3{font-size:22px}
+.meta{color:var(--mute);font-size:15px}
+.slots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--red)}
+.dot.on{background:var(--red)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.empty{color:var(--mute);padding:24px;border:1.5px dashed var(--line);border-radius:14px;text-align:center}
+.create{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));background:var(--soft);padding:22px;border-radius:14px}
+label{display:grid;gap:4px;font-weight:500;font-size:15px}
+input,select{font:400 16px "IBM Plex Sans Arabic",Tahoma,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+.create .btn{align-self:end}
+.tbl{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:460px}
+th,td{padding:12px 16px;text-align:start;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead{background:var(--red);color:#fff}
+th{font-weight:600;font-size:14px}
+tr.first td{font-weight:600;background:var(--soft)}
+tr.first td:first-child{color:var(--red)}
+.prize{margin-top:22px;padding:18px 20px;border-radius:14px;background:var(--soft);border-inline-start:8px solid var(--red)}
+.prize b{color:var(--red)}
+.road{border-inline-start:2px solid var(--red);padding-inline-start:22px;margin:0;list-style:none}
+.road li{padding-bottom:22px;position:relative}
+.road li:before{content:"";position:absolute;inset-inline-start:-30px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--red)}
+.road li.now:before{background:var(--red)}
+.road b{display:block;font-size:18px}
+.road span{color:var(--mute)}
+footer{padding:28px 0;background:var(--red);color:#fff;font-size:14px;margin-top:24px}
+.toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:420px;margin-inline:auto;background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;text-align:center;font-weight:500;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#home"><svg viewBox="0 0 44 52" aria-hidden="true"><path d="M3 3h38v26c0 11-8 18-19 21C11 47 3 40 3 29z" fill="currentColor"/><circle cx="22" cy="25" r="9" fill="#fff"/></svg>يلا لعب</a>
+<nav><a href="#home" id="n-home">الرئيسية</a><a href="#rank" id="n-rank">التصنيف</a></nav>
+</div></header>
+
+<main>
+<div class="page" id="p-home">
+<div class="hero"><div class="wrap">
+<svg class="crest" viewBox="0 0 44 52" aria-hidden="true"><path d="M3 3h38v26c0 11-8 18-19 21C11 47 3 40 3 29z" fill="#fff"/><path d="M3 15h38v8H3z" fill="#d0111f"/><circle cx="22" cy="34" r="7" fill="none" stroke="#d0111f" stroke-width="3"/></svg>
+<h1>عايز تلعب؟ مش لازم تجمّع شلّة.</h1>
+<p>شوف الماتشات المفتوحة في مدينة الشهداء، احجز مكانك في دقيقة، أو افتح ماتش وادعي لاعبين. وكل ماتش بيتسجّل في ملفك.</p>
+<div class="btns"><button class="btn" id="go-m">شوف الماتشات</button><button class="btn ghost" id="go-c">افتح ماتش</button></div>
+</div></div>
+
+<section id="matches"><div class="wrap">
+<h2>ماتشات الشهداء</h2>
+<p class="sub">كل دايرة مكان في الماتش. الدايرة المليانة اتحجزت.</p>
+<div class="chips" id="chips">
+<button class="chip" data-d="all" aria-pressed="true">الكل</button>
+<button class="chip" data-d="0" aria-pressed="false">النهارده</button>
+<button class="chip" data-d="1" aria-pressed="false">بكرة</button>
+<button class="chip" data-d="2" aria-pressed="false">بعد بكرة</button>
+</div>
+<div class="list" id="list"></div>
+</div></section>
+
+<section id="create"><div class="wrap">
+<h2>افتح ماتش</h2>
+<p class="sub">اختار الملعب والميعاد، وإحنا نعرضه للاعبين في منطقتك.</p>
+<div class="create">
+<label>الملعب<select id="f-venue"><option>ملعب الليفر</option><option>ملعب الماجيك</option><option>ملعب الساحه</option><option>ملعب الارقم</option><option>ملعب البلد</option></select></label>
+<label>اليوم<select id="f-day"><option value="0">النهارده</option><option value="1">بكرة</option><option value="2">بعد بكرة</option></select></label>
+<label>الساعة<input id="f-time" type="time" value="21:00"></label>
+<label>عدد اللاعبين<select id="f-cap"><option value="10">10 (5 ضد 5)</option><option value="12">12 (6 ضد 6)</option><option value="14">14 (7 ضد 7)</option></select></label>
+<label>سعر اللاعب (جنيه)<input id="f-price" type="number" min="0" value="40"></label>
+<button class="btn" id="f-go">انشر الماتش</button>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>رايحين لفين</h2>
+<p class="sub">نبدأ بمشكلة بسيطة ونكبر خطوة خطوة.</p>
+<ol class="road">
+<li class="now"><b>موقع في مدينة الشهداء</b><span>حجز ماتشات، إنشاء ماتشات، وملف لكل لاعب بإحصائياته.</span></li>
+<li><b>جوايز وترتيب</b><span>أفضل لاعب أسبوعي وشهري، وتوسع لمناطق أكتر في المنوفية.</span></li>
+<li><b>تطبيق أندرويد</b><span>بعد ما الفكرة تثبت نجاحها على الموقع.</span></li>
+<li><b>بطولات ورعاة</b><span>بطولات جوّه المنصة وشراكات مع رعاة.</span></li>
+<li><b>كشافين الأندية</b><span>نوصّل المواهب الهاوية لفرصة تظهر فيها.</span></li>
+</ol>
+</div></section>
+</div>
+
+<div class="page" id="p-rank">
+<section><div class="wrap">
+<h2>تصنيف اللاعبين</h2>
+<p class="sub">أسماء تجريبية. التصنيف الحقيقي هيتحسب من نتايج الماتشات.</p>
+<div class="chips" id="rtabs">
+<button class="chip" data-r="w" aria-pressed="true">الأسبوع</button>
+<button class="chip" data-r="m" aria-pressed="false">الشهر</button>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>#</th><th>اللاعب</th><th>ماتشات</th><th>أهداف</th><th>أسيستات</th></tr></thead>
+<tbody id="rbody"></tbody></table></div>
+<div class="prize"><b>الجايزة:</b> أفضل لاعب في الأسبوع وأفضل لاعب في الشهر بياخدوا جوايز من المنصة والرعاة.</div>
+</div></section>
+</div>
+</main>
+
+<footer><div class="wrap">يلا لعب. منصة كورة للهواة، مدينة الشهداء، المنوفية.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var days=["النهارده","بكرة","بعد بكرة"];
+var matches=[
+{v:"ملعب الليفر",d:0,t:"21:00",cap:10,n:6,p:40,me:false},
+{v:"ملعب الماجيك",d:0,t:"23:00",cap:14,n:11,p:35,me:false},
+{v:"ملعب الساحه",d:1,t:"18:30",cap:12,n:4,p:45,me:false},
+{v:"ملعب الارقم",d:1,t:"20:00",cap:10,n:10,p:40,me:false},
+{v:"ملعب البلد",d:2,t:"17:00",cap:10,n:9,p:40,me:false}
+];
+var rank={
+w:[["أحمد سمير",4,7,2],["محمود علي",3,5,3],["عمر خالد",4,4,4],["يوسف حسن",2,3,5],["كريم مصطفى",3,3,1]],
+m:[["محمود علي",12,15,11],["أحمد سمير",14,21,7],["عمر خالد",15,13,9],["يوسف حسن",10,9,12],["كريم مصطفى",11,8,6]]
+};
+var filter="all";
+function fmt(t){var a=t.split(":"),h=+a[0],s=h>=12?"م":"ص";h=h%12||12;return h+":"+a[1]+" "+s}
+function toast(s){var e=document.getElementById("toast");e.textContent=s;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("show")},2200)}
+function render(){
+ var box=document.getElementById("list"),out="",ids=[];
+ matches.forEach(function(m,i){
+  if(filter!=="all"&&m.d!=+filter)return;ids.push(i);
+  var dots="";for(var k=0;k<m.cap;k++)dots+='<span class="dot'+(k<m.n?' on':'')+'"></span>';
+  var left=m.cap-m.n,full=left===0&&!m.me;
+  out+='<article class="match"><div class="top"><h3></h3><span class="meta">'+days[m.d]+" - "+fmt(m.t)+'</span></div>'+
+  '<div class="slots" aria-label="'+m.n+' من '+m.cap+' اتحجزوا">'+dots+'</div>'+
+  '<div class="foot"><span class="meta">'+(full?"الماتش كامل":"فاضل "+left+" - "+m.p+" جنيه للاعب")+'</span>'+
+  '<button class="btn'+(m.me?' ghost':'')+'" data-i="'+i+'"'+(full?' disabled':'')+'>'+(m.me?"إلغاء حجزي":full?"كامل":"احجز مكانك")+'</button></div></article>';
+ });
+ box.innerHTML=out||'<div class="empty">مفيش ماتشات في اليوم ده. افتح أنت ماتش وادعي اللاعبين.</div>';
+ box.querySelectorAll("h3").forEach(function(h,j){h.textContent=matches[ids[j]].v});
+}
+function renderRank(k){
+ document.getElementById("rbody").innerHTML=rank[k].map(function(r,i){
+  return '<tr'+(i===0?' class="first"':'')+'><td>'+(i+1)+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join("");
+}
+function route(){
+ var r=location.hash==="#rank"?"rank":"home";
+ document.getElementById("p-home").classList.toggle("on",r==="home");
+ document.getElementById("p-rank").classList.toggle("on",r==="rank");
+ ["home","rank"].forEach(function(n){var a=document.getElementById("n-"+n);if(n===r)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+document.getElementById("go-m").onclick=function(){document.getElementById("matches").scrollIntoView({behavior:"smooth"})};
+document.getElementById("go-c").onclick=function(){document.getElementById("create").scrollIntoView({behavior:"smooth"})};
+document.getElementById("list").addEventListener("click",function(e){
+ var b=e.target.closest("button[data-i]");if(!b)return;
+ var m=matches[+b.dataset.i];
+ if(m.me){m.me=false;m.n--;toast("اتلغى حجزك")}
+ else if(m.n<m.cap){m.me=true;m.n++;toast("اتحجز مكانك في "+m.v+". نشوفك في الملعب!")}
+ render();
+});
+document.getElementById("chips").addEventListener("click",function(e){
+ var b=e.target.closest(".chip");if(!b)return;
+ filter=b.dataset.d;
+ this.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b)});
+ render();
+});
+document.getElementById("rtabs").addEventListener("click",function(e){
+ var b=e.target.closest(".chip");if(!b)return;
+ this.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b)});
+ renderRank(b.dataset.r);
+});
+document.getElementById("f-go").addEventListener("click",function(){
+ matches.unshift({v:document.getElementById("f-venue").value,d:+document.getElementById("f-day").value,t:document.getElementById("f-time").value||"21:00",cap:+document.getElementById("f-cap").value,n:1,p:+document.getElementById("f-price").value||0,me:true});
+ filter="all";
+ document.querySelectorAll("#chips .chip").forEach(function(c,i){c.setAttribute("aria-pressed",i===0)});
+ render();toast("اتنشر ماتشك، وأنت اللاعب الأول");
+ document.getElementById("matches").scrollIntoView({behavior:"smooth"});
+});
+render();renderRank("w");route();
+</script>
+</body>
+</html>
