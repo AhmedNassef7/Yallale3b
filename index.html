@@ -15,7 +15,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.7 "IBM Plex S
 h1,h2,h3,.logo{font-family:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0;line-height:1.2}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 header{border-bottom:3px solid var(--red)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;flex-wrap:wrap;gap:6px;padding-top:8px;padding-bottom:8px}nav{display:flex;flex-wrap:wrap;align-items:center;row-gap:4px}#n-login{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .logo{font-size:24px;font-weight:700;text-decoration:none;color:var(--red);display:flex;align-items:center;gap:8px}
 .logo svg{width:22px;height:26px}
 nav a{color:var(--mute);text-decoration:none;margin-inline-start:6px;font-size:15px;font-weight:500;padding:6px 14px;border-radius:999px}
@@ -79,7 +79,10 @@ tr.first td:first-child{color:var(--red)}
 .road span{color:var(--mute)}
 footer{padding:28px 0;background:var(--red);color:#fff;font-size:14px;margin-top:24px}
 .profile-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--soft);padding:20px;border-radius:16px;margin:18px 0}.avatar{width:88px;height:88px;border-radius:50%;border:3px solid var(--red);object-fit:cover;background:var(--bg)}.profile-name{min-width:0}.profile-name h3{font-size:24px;overflow-wrap:anywhere}.profile-name p{margin:3px 0;color:var(--mute)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.stat{border:1.5px solid var(--line);border-radius:14px;padding:16px 8px;text-align:center}.stat b{display:block;color:var(--red);font-size:28px;line-height:1.3}.stat span{font-size:13px;color:var(--mute)}.profile-form{display:grid;gap:14px;max-width:560px}.profile-form .btns{margin-top:4px}.hint{color:var(--mute);font-size:13px;margin:0}.avatar-preview{display:flex;align-items:center;gap:12px}.avatar-preview img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}@media(max-width:420px){nav a{padding:6px 8px;font-size:13px}.stats{gap:6px}.stat{padding:12px 4px}.stat b{font-size:24px}}
-.toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:420px;margin-inline:auto;background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;text-align:center;font-weight:500;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none}
+.plink{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;min-width:0}.plink img,.mini{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none;background:var(--bg)}.plink span{overflow-wrap:anywhere}.pcard{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.pcard small{display:block;color:var(--mute);overflow-wrap:anywhere}a.pcard{color:inherit;text-decoration:none}a.pcard:hover,.plink:hover span{color:var(--red)}.search{margin-bottom:16px;max-width:420px}.editor{margin-bottom:18px}.editor h3,.editor p,.editor .chips{grid-column:1/-1;margin:0}
+a:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+@media(max-width:500px){nav{width:100%;justify-content:space-between}nav a{margin:0;padding:4px 7px;font-size:13px}#n-login{max-width:70px}table{min-width:0;font-size:14px}th,td{padding:10px 5px}th{font-size:12px}table .mini{display:none}}
+.toast{z-index:5;position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:420px;margin-inline:auto;background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;text-align:center;font-weight:500;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none}
 .toast.show{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
@@ -87,7 +90,7 @@ footer{padding:28px 0;background:var(--red);color:#fff;font-size:14px;margin-top
 <body>
 <header><div class="wrap">
 <a class="logo" href="#home"><svg viewBox="0 0 44 52" aria-hidden="true"><path d="M3 3h38v26c0 11-8 18-19 21C11 47 3 40 3 29z" fill="currentColor"/><circle cx="22" cy="25" r="9" fill="#fff"/></svg>يلا لعب</a>
-<nav><a href="#home" id="n-home">الرئيسية</a><a href="#rank" id="n-rank">التصنيف</a><a href="#login" id="n-login">دخول</a><a href="#profile" id="n-profile" style="display:none">ملفي</a></nav>
+<nav><a href="#home" id="n-home">الرئيسية</a><a href="#rank" id="n-rank">التصنيف</a><a href="#players" id="n-players">اللاعبين</a><a href="#admin" id="n-admin" style="display:none">الإدارة</a><a href="#login" id="n-login">دخول</a><a href="#profile" id="n-profile" style="display:none">ملفي</a></nav>
 </div></header>
 
 <main>
@@ -129,15 +132,35 @@ footer{padding:28px 0;background:var(--red);color:#fff;font-size:14px;margin-top
 <div class="page" id="p-rank">
 <section><div class="wrap">
 <h2>تصنيف اللاعبين</h2>
-<p class="sub">أسماء تجريبية. التصنيف الحقيقي هيتحسب من نتايج الماتشات.</p>
+<p class="sub">الترتيب حسب مجموع الأهداف والأسيستات. الأسبوع بيبدأ يوم السبت. دوس على اسم اللاعب عشان تشوف ملفه.</p>
 <div class="chips" id="rtabs">
 <button class="chip" data-r="w" aria-pressed="true">الأسبوع</button>
 <button class="chip" data-r="m" aria-pressed="false">الشهر</button>
+<button class="chip" data-r="a" aria-pressed="false">الإجمالي</button>
 </div>
 <div class="tbl"><table>
 <thead><tr><th>#</th><th>اللاعب</th><th>ماتشات</th><th>أهداف</th><th>أسيستات</th></tr></thead>
 <tbody id="rbody"></tbody></table></div>
 <div class="prize"><b>الجايزة:</b> أفضل لاعب في الأسبوع وأفضل لاعب في الشهر بياخدوا جوايز من المنصة والرعاة.</div>
+</div></section>
+</div>
+<div class="page" id="p-players">
+<section><div class="wrap">
+<h2>اللاعبين</h2>
+<p class="sub">دوّر على أي لاعب وشوف ملفه.</p>
+<label class="search">بحث بالاسم أو اسم المستخدم<input id="pl-search" type="search"></label>
+<div class="list" id="pl-list"></div>
+</div></section>
+</div>
+<div class="page" id="p-player">
+<section><div class="wrap">
+<h2>ملف اللاعب</h2>
+<div id="pu-msg" class="empty"></div>
+<div id="pu-content" style="display:none">
+<div class="profile-head"><img id="pu-avatar" class="avatar" alt="صورة اللاعب"><div class="profile-name"><h3 id="pu-name"></h3><p id="pu-username"></p></div></div>
+<div class="stats"><div class="stat"><b id="pu-matches">0</b><span>ماتشات</span></div><div class="stat"><b id="pu-goals">0</b><span>أهداف</span></div><div class="stat"><b id="pu-assists">0</b><span>أسيستات</span></div></div>
+</div>
+<div class="btns" style="margin-top:16px"><a class="btn ghost" href="#players">كل اللاعبين</a><a class="btn ghost" href="#rank">التصنيف</a></div>
 </div></section>
 </div>
 <div class="page" id="p-login">
@@ -170,7 +193,7 @@ footer{padding:28px 0;background:var(--red);color:#fff;font-size:14px;margin-top
 <div class="avatar-preview"><img id="pr-preview" alt="معاينة الصورة"><p class="hint" id="pr-avatar-hint">اختار صورة JPG أو PNG أو WEBP بحجم لا يزيد عن 5 ميجابايت.</p></div>
 <div class="btns"><button class="btn" id="pr-upload-avatar" type="button">رفع الصورة</button></div>
 <div class="btns"><button class="btn" id="pr-save">حفظ التعديلات</button><button class="btn ghost" id="pr-reload" type="button">إعادة تحميل</button></div>
-<p class="hint">الإحصائيات للعرض حاليًا، ومش قابلة للتعديل من اللاعب.</p>
+<p class="hint">الإحصائيات بتتسجّل من الإدارة.</p>
 </div></div>
 </div></section>
 </div>
@@ -178,7 +201,31 @@ footer{padding:28px 0;background:var(--red);color:#fff;font-size:14px;margin-top
 <section><div class="wrap">
 <h2>لوحة الإدارة</h2>
 <div id="a-login"><p class="sub">سجّل دخول بحساب الإدارة الأول.</p><a class="btn" href="#login">دخول</a></div>
+<div id="a-msg" class="empty" style="display:none"></div>
 <div id="a-panel" style="display:none">
+<div class="chips" id="a-tabs">
+<button class="chip" data-t="matches" aria-pressed="true">الماتشات</button>
+<button class="chip" data-t="players" aria-pressed="false">اللاعبين والإحصائيات</button>
+</div>
+<div id="a-sec-players" style="display:none">
+<div class="create editor" id="ed" style="display:none">
+<h3 id="ed-name"></h3>
+<div class="chips" id="ed-modes">
+<button class="chip" type="button" data-m="add" aria-pressed="true">إضافة نتيجة</button>
+<button class="chip" type="button" data-m="set" aria-pressed="false">تعديل الإجمالي</button>
+</div>
+<p class="hint" id="ed-hint"></p>
+<label>ماتشات<input id="ed-matches" type="number" step="1" inputmode="numeric"></label>
+<label>أهداف<input id="ed-goals" type="number" step="1" inputmode="numeric"></label>
+<label>أسيستات<input id="ed-assists" type="number" step="1" inputmode="numeric"></label>
+<label id="ed-date-box">تاريخ الماتش<input id="ed-date" type="date"></label>
+<button class="btn" id="ed-save" type="button">حفظ</button>
+<button class="btn ghost" id="ed-close" type="button">إغلاق</button>
+</div>
+<label class="search">بحث بالاسم أو الإيميل<input id="ad-search" type="search"></label>
+<div class="list" id="ad-list"></div>
+</div>
+<div id="a-sec-matches">
 <p class="sub">إضافة ماتش جديد</p>
 <div class="create">
 <label>الملعب<select id="a-venue"><option>ملعب الليفر</option><option>ملعب الماجيك</option><option>ملعب الساحه</option><option>ملعب الارقم</option><option>ملعب البلد</option></select></label>
@@ -191,7 +238,7 @@ footer{padding:28px 0;background:var(--red);color:#fff;font-size:14px;margin-top
 </div>
 <h3 style="margin:28px 0 12px">الماتشات الحالية</h3>
 <div class="list" id="a-list"></div>
-
+</div>
 </div>
 </div></section>
 </div>
@@ -203,17 +250,15 @@ footer{padding:28px 0;background:var(--red);color:#fff;font-size:14px;margin-top
 <script>
 var SB_URL="https://hiipftjmadzcbzlgqhfh.supabase.co";
 var SB_KEY="sb_publishable_tzo-X3LoZpc398mZHjUEHw_ycJMMNW6";
-var rank={
-w:[["أحمد سمير",4,7,2],["محمود علي",3,5,3],["عمر خالد",4,4,4],["يوسف حسن",2,3,5],["كريم مصطفى",3,3,1]],
-m:[["محمود علي",12,15,11],["أحمد سمير",14,21,7],["عمر خالد",15,13,9],["يوسف حسن",10,9,12],["كريم مصطفى",11,8,6]]
-};
-var ERR={full:"الماتش كامل",duplicate:"الاسم ده محجوز في الماتش ده بالفعل",invalid_name:"اكتب اسمك (من حرفين لـ 40 حرف)",invalid_date:"التاريخ ده مش متاح",invalid_venue:"الملعب مش صحيح",invalid_price:"السعر مش صحيح",not_found:"الماتش مش موجود",login_required:"سجّل دخول الأول",invalid_cap:"عدد اللاعبين مش صحيح",cap_too_low:"عدد اللاعبين أقل من الحجوزات الحالية"};
+var ERR={full:"الماتش كامل",duplicate:"الاسم ده محجوز في الماتش ده بالفعل",invalid_name:"اكتب اسمك (من حرفين لـ 40 حرف)",invalid_date:"التاريخ ده مش متاح",invalid_venue:"الملعب مش صحيح",invalid_price:"السعر مش صحيح",not_found:"الماتش مش موجود",login_required:"سجّل دخول الأول",invalid_cap:"عدد اللاعبين مش صحيح",invalid_stats:"راجع الأرقام",negative:"الإجمالي مينفعش يبقى أقل من صفر",forbidden:"الحساب ده مش إدارة",cap_too_low:"عدد اللاعبين أقل من الحجوزات الحالية"};
 var matches=[],players={},filter="all",busy=false,mem={};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||mem[k]||null;localStorage.setItem(k,v)}catch(e){if(v!==undefined)mem[k]=v;else return mem[k]||null}}
 function tok(){var t=ls("yl_t");if(!t){t=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));ls("yl_t",t)}return t}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function hdr(){var h={"apikey":SB_KEY,"Content-Type":"application/json"};if(adm)h.Authorization="Bearer "+adm;return h}
-function rpc(fn,args){return fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:hdr(),body:JSON.stringify(args||{})}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
+function rpc(fn,args,again){return fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:hdr(),body:JSON.stringify(args||{})}).then(function(r){
+ if(r.status===401&&sess&&!again)return refresh().catch(function(e){if(e&&e.message==="x")logout();else throw e}).then(function(){return rpc(fn,args,true)});
+ if(!r.ok){var e=new Error("HTTP "+r.status);e.status=r.status;throw e}return r.json()})}
 function toast(s){var e=document.getElementById("toast");e.textContent=s;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("show")},2600)}
 function fmt(t){var a=t.split(":"),h=+a[0],s=h>=12?"م":"ص";h=h%12||12;return h+":"+a[1]+" "+s}
 function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
@@ -224,11 +269,10 @@ function needName(){var n=nameVal();if(n.length<2){toast("اكتب اسمك ال
 
 function load(){
  return Promise.all([rpc("get_matches"),rpc("get_players",{p_token:tok()})]).then(function(r){
-  load.r=0;matches=r[0];players={};
+  matches=r[0];players={};
   r[1].forEach(function(p){(players[p.match_id]=players[p.match_id]||[]).push(p)});
   render();
  }).catch(function(){
-  if(adm&&!load.r){load.r=1;return refresh().then(load,function(){logout();return load()})}
   document.getElementById("list").innerHTML='<div class="empty">مقدرناش نحمّل الماتشات. اتأكد من النت وحاول تاني.<br><br><button class="btn ghost" id="retry">حاول تاني</button></div>';
  });
 }
@@ -250,19 +294,60 @@ function render(){
  box.innerHTML=out||'<div class="empty">لسه مفيش ماتشات في اليوم ده. تابعنا قريب.</div>';
  renderAdmin();
 }
+var rankKey="w",rankSeq=0,allPlayers=[],routeSeq=0,ready=Promise.resolve();
+function nameOf(p){return p.display_name||"لاعب يلا لعب"}
+function safeImg(u){return profileImage(u&&u.indexOf(SB_URL+"/storage/v1/object/public/")===0?u:"")}
+function img(p){return '<img class="mini" loading="lazy" alt="" src="'+esc(safeImg(p.avatar_url))+'">'}
+function who(p,sub){return img(p)+'<span>'+esc(nameOf(p))+(sess&&sess.user_id===p.id?' (أنت)':'')+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>'}
+function loadError(e){return e&&e.status===404?"الصفحة دي لسه مش جاهزة. محتاجين نشغّل ملف قاعدة البيانات.":"مقدرناش نحمّل البيانات. اتأكد من النت وحاول تاني."}
 function renderRank(k){
- document.getElementById("rbody").innerHTML=rank[k].map(function(r,i){
-  return '<tr'+(i===0?' class="first"':'')+'><td>'+(i+1)+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join("");
+ rankKey=k;var seq=++rankSeq,body=document.getElementById("rbody");
+ function row(t){body.innerHTML='<tr><td colspan="5">'+t+'</td></tr>'}
+ row("جاري التحميل...");
+ rpc("yl_leaderboard",{p_period:k}).then(function(rows){
+  if(seq!==rankSeq)return;
+  if(!rows.length){row(k==="w"?"لسه مفيش نتايج الأسبوع ده.":k==="m"?"لسه مفيش نتايج الشهر ده.":"لسه مفيش نتايج.");return}
+  body.innerHTML=rows.map(function(p,i){
+   return '<tr'+(i===0?' class="first"':'')+'><td>'+(i+1)+'</td><td><a class="plink" href="#player/'+esc(p.id)+'">'+who(p)+'</a></td><td>'+(+p.matches)+'</td><td>'+(+p.goals)+'</td><td>'+(+p.assists)+'</td></tr>'}).join("");
+ }).catch(function(e){if(seq===rankSeq)row(loadError(e))});
+}
+function drawPlayers(){
+ var q=document.getElementById("pl-search").value.trim().toLowerCase();
+ var rows=allPlayers.filter(function(p){return (nameOf(p)+" "+(p.username||"")).toLowerCase().indexOf(q)>-1});
+ document.getElementById("pl-list").innerHTML=rows.map(function(p){
+  return '<a class="pcard" href="#player/'+esc(p.id)+'"><span class="plink">'+who(p,p.username?"@"+p.username:"")+'</span><span class="meta">'+(+p.matches)+' ماتشات - '+(+p.goals)+' أهداف - '+(+p.assists)+' أسيستات</span></a>'}).join("")||'<div class="empty">'+(q?"مفيش لاعب بالاسم ده.":"لسه مفيش لاعبين.")+'</div>';
+}
+function loadPlayers(){
+ var box=document.getElementById("pl-list");if(!allPlayers.length)box.innerHTML='<div class="empty">جاري التحميل...</div>';
+ rpc("yl_players").then(function(r){allPlayers=r;drawPlayers()}).catch(function(e){box.innerHTML='<div class="empty">'+loadError(e)+'</div>'});
+}
+function loadPlayer(id,seq){
+ var msg=document.getElementById("pu-msg"),box=document.getElementById("pu-content");
+ box.style.display="none";msg.style.display="";msg.textContent="جاري التحميل...";
+ if(!/^[0-9a-f-]{36}$/i.test(id)){msg.textContent="اللاعب ده مش موجود.";return}
+ rpc("yl_players",{p_id:id}).then(function(r){
+  if(seq!==routeSeq)return;var p=r[0];if(!p){msg.textContent="اللاعب ده مش موجود.";return}
+  msg.style.display="none";box.style.display="";
+  document.getElementById("pu-avatar").src=safeImg(p.avatar_url);
+  document.getElementById("pu-name").textContent=nameOf(p);
+  document.getElementById("pu-username").textContent=p.username?"@"+p.username:"";
+  ["matches","goals","assists"].forEach(function(k){document.getElementById("pu-"+k).textContent=p[k]});
+ }).catch(function(e){if(seq===routeSeq)msg.textContent=loadError(e)});
 }
 function route(){
- var h=location.hash,r=h==="#rank"?"rank":h==="#admin"?"admin":h==="#login"?"login":h==="#profile"?"profile":"home";
- document.getElementById("p-home").classList.toggle("on",r==="home");
- document.getElementById("p-rank").classList.toggle("on",r==="rank");
- document.getElementById("p-admin").classList.toggle("on",r==="admin");
- document.getElementById("p-login").classList.toggle("on",r==="login");
- document.getElementById("p-profile").classList.toggle("on",r==="profile");
- if(r==="profile")loadProfile();
- ["home","rank","login","profile"].forEach(function(n){var a=document.getElementById("n-"+n);if(n===r)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ var h=location.hash,pid=h.indexOf("#player/")===0?h.slice(8):null,r=pid!==null?"player":["#rank","#players","#admin","#login","#profile"].indexOf(h)>-1?h.slice(1):"home",seq=++routeSeq;
+ ["home","rank","players","player","admin","login","profile"].forEach(function(n){
+  document.getElementById("p-"+n).classList.toggle("on",r===n);
+  var a=document.getElementById("n-"+n);if(a){if(n===r)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}
+ });
+ ready.then(function(){
+  if(seq!==routeSeq)return;
+  if(r==="profile")loadProfile();
+  if(r==="rank")renderRank(rankKey);
+  if(r==="players")loadPlayers();
+  if(r==="player")loadPlayer(pid,seq);
+  if(r==="admin")checkAdmin();
+ });
  window.scrollTo(0,0);
 }
 function act(p,okMsg){
@@ -295,7 +380,30 @@ document.getElementById("rtabs").addEventListener("click",function(e){
 });
 setInterval(function(){if(!document.hidden&&!busy&&location.hash!=="#rank")load()},30000);
 var adm=null,sess=null,signup=false;
-function aShow(){var on=!!adm;document.getElementById("a-login").style.display=on?"none":"";document.getElementById("a-panel").style.display=on?"":"none"}
+var isAdmin=null,adPlayers=[],edP=null,edMode="add",edBusy=false;
+function aShow(){
+ var on=!!adm,msg=document.getElementById("a-msg");
+ document.getElementById("a-login").style.display=on?"none":"";
+ document.getElementById("a-panel").style.display=on&&(isAdmin===true||isAdmin==="nosql")?"":"none";
+ msg.style.display=on&&(isAdmin===null||isAdmin===false)?"":"none";
+ msg.textContent=isAdmin===false?"الحساب ده مش إدارة.":"جاري التأكد من الصلاحيات...";
+ document.getElementById("a-tabs").style.display=isAdmin===true?"":"none";
+ document.getElementById("n-admin").style.display=on&&isAdmin===true?"":"none";
+}
+function resetAdmin(){isAdmin=null;adPlayers=[];closeEd();document.getElementById("ad-list").innerHTML="";showTab("matches")}
+function checkAdmin(){
+ if(!sess)return;
+ rpc("yl_is_admin").then(function(v){if(!sess)return;isAdmin=v===true;aShow();if(isAdmin&&document.getElementById("a-sec-players").style.display!=="none")loadAdmin()}).catch(function(e){
+  if(!sess)return;
+  if(e.status===404){isAdmin="nosql";aShow()}
+  else if(location.hash==="#admin"&&isAdmin===null)document.getElementById("a-msg").textContent="مقدرناش نتأكد من الصلاحيات. اتأكد من النت وافتح الصفحة تاني.";
+ });
+}
+function showTab(t){
+ document.getElementById("a-tabs").querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.t===t)});
+ document.getElementById("a-sec-matches").style.display=t==="matches"?"":"none";
+ document.getElementById("a-sec-players").style.display=t==="players"?"":"none";
+}
 function arpc(fn,args){return rpc(fn,args)}
 function auth(path,body){return fetch(SB_URL+"/auth/v1/"+path,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 function upd(){
@@ -313,8 +421,13 @@ function saveSess(d){
  sess={access_token:d.access_token,refresh_token:d.refresh_token,user_id:u.id||sess&&sess.user_id||null,name:(u.user_metadata&&u.user_metadata.display_name)||sess&&sess.name||"",email:u.email||sess&&sess.email||""};
  adm=sess.access_token;ls("yl_s",JSON.stringify(sess));upd();
 }
-function logout(){sess=null;adm=null;try{localStorage.removeItem("yl_s")}catch(e){}mem.yl_s=null;upd()}
-function refresh(){return auth("token?grant_type=refresh_token",{refresh_token:sess.refresh_token}).then(function(d){if(d.access_token)saveSess(d);else throw new Error("x")})}
+function logout(){sess=null;adm=null;currentProfile=null;resetAdmin();try{localStorage.removeItem("yl_s")}catch(e){}mem.yl_s=null;upd()}
+function refresh(){
+ if(refresh.p)return refresh.p;
+ function done(){refresh.p=null}
+ refresh.p=auth("token?grant_type=refresh_token",{refresh_token:sess.refresh_token}).then(function(d){if(!d.access_token)throw new Error("x");if(sess)saveSess(d)});
+ refresh.p.then(done,done);return refresh.p;
+}
 function authMsg(d){var m=(d.msg||d.error_description||d.message||"")+"";
  return /Invalid login/i.test(m)?"الإيميل أو كلمة المرور غلط":/already/i.test(m)?"الإيميل ده مسجّل قبل كده":/at least|weak|password/i.test(m)?"كلمة المرور لازم 6 حروف على الأقل":/rate|limit/i.test(m)?"حاولت كتير، استنى شوية":/confirm/i.test(m)?"أكّد الإيميل الأول":"حصلت مشكلة، حاول تاني"}
 document.getElementById("l-sw").onclick=function(){
@@ -330,14 +443,15 @@ document.getElementById("l-go").onclick=function(){
  if(signup&&nm.length<2){toast("اكتب اسمك (حرفين على الأقل)");return}
  var p=signup?auth("signup",{email:em,password:pw,data:{display_name:nm}}):auth("token?grant_type=password",{email:em,password:pw});
  p.then(function(d){
-  if(d.access_token){saveSess(d);document.getElementById("l-pass").value="";toast(signup?"اتعمل حسابك":"أهلاً بيك");location.hash="#home";load()}
+  if(d.access_token){saveSess(d);document.getElementById("l-pass").value="";toast(signup?"اتعمل حسابك":"أهلاً بيك");location.hash="#home";load();checkAdmin()}
   else if(signup&&d.id){toast("اتبعتلك إيميل تأكيد. أكّده وبعدين سجّل دخول")}
   else toast(authMsg(d));
  }).catch(function(){toast("مشكلة في الاتصال")});
 };
 document.getElementById("l-out").onclick=function(){logout();toast("اتسجّل خروجك");load()};
 try{var raw=ls("yl_s");if(raw){sess=JSON.parse(raw);adm=sess&&sess.access_token||null}}catch(e){sess=null}
-setInterval(function(){if(sess)refresh().catch(logout)},50*60000);
+function softLogout(e){if(e&&e.message==="x")logout()}
+setInterval(function(){if(sess)refresh().catch(softLogout)},50*60000);
 var editId=null;
 function setEdit(m){
  editId=m?m.id:null;
@@ -355,7 +469,7 @@ function renderAdmin(){
  b.innerHTML=matches.length?matches.map(function(m){
   return '<article class="match"><div class="top"><h3>'+esc(m.venue)+'</h3><span class="meta">'+esc(dayLabel(m.play_date))+" - "+fmt(m.play_time)+'</span></div><div class="foot"><span class="meta">'+m.booked+" من "+m.capacity+" - "+m.price+' جنيه</span><span><button class="btn ghost" data-e="'+esc(m.id)+'">تعديل</button> <button class="btn" data-x="'+esc(m.id)+'">حذف</button></span></div></article>'}).join(""):'<div class="empty">مفيش ماتشات جاية.</div>';
 }
-function expired(){toast("الجلسة خلصت، سجّل دخول تاني");logout()}
+function expired(e){if(e&&(e.status===401||e.status===403)){toast("الجلسة خلصت، سجّل دخول تاني");logout()}else toast("مشكلة في الاتصال، حاول تاني")}
 document.getElementById("a-list").addEventListener("click",function(e){
  var be=e.target.closest("[data-e]"),bx=e.target.closest("[data-x]");
  var id=be?be.dataset.e:bx?bx.dataset.x:null;if(!id)return;
@@ -412,7 +526,7 @@ function loadProfile(){
  var guest=document.getElementById("profile-guest"),loading=document.getElementById("profile-loading"),content=document.getElementById("profile-content");
  if(!sess){guest.style.display="";loading.style.display="none";content.style.display="none";guest.textContent="سجّل دخولك الأول عشان تشوف ملفك الشخصي.";return}
  guest.style.display="none";loading.style.display="";loading.textContent="جاري تحميل الملف الشخصي...";content.style.display="none";
- getProfileUser().then(function(id){return fetch(SB_URL+"/rest/v1/profiles?id=eq."+encodeURIComponent(id)+"&select=id,display_name,username,avatar_url,matches_played,goals,assists",{headers:profileHeaders()})}).then(function(r){if(!r.ok)return profileResponseError(r,"PROFILE_SELECT");return r.json()}).then(function(rows){if(!Array.isArray(rows))throw new Error("PROFILE_DATA: الاستجابة مش بالشكل المتوقع");if(!rows.length)throw new Error("PROFILE_MISSING: مفيش سجل في جدول profiles للمستخدم الحالي");currentProfile=rows[0];showProfile()}).catch(function(e){loading.style.display="none";content.style.display="none";guest.style.display="";var detail=String(e&&e.message||e||"Unknown error");guest.textContent="فشل تحميل الملف الشخصي. ابعتلي نص التشخيص ده كما هو: "+detail.slice(0,650);});
+ getProfileUser().then(function(id){return fetch(SB_URL+"/rest/v1/profiles?id=eq."+encodeURIComponent(id)+"&select=id,display_name,username,avatar_url,matches_played,goals,assists",{headers:profileHeaders()})}).then(function(r){if(!r.ok)return profileResponseError(r,"PROFILE_SELECT");return r.json()}).then(function(rows){if(!Array.isArray(rows))throw new Error("PROFILE_DATA: الاستجابة مش بالشكل المتوقع");if(!rows.length)throw new Error("PROFILE_MISSING: مفيش سجل في جدول profiles للمستخدم الحالي");currentProfile=rows[0];showProfile()}).catch(function(e){loading.style.display="none";content.style.display="none";guest.style.display="";console.error("YallaLe3b profile:",e);guest.textContent="مقدرناش نحمّل ملفك الشخصي. حدّث الصفحة وحاول تاني.";});
 }
 document.getElementById("pr-avatar-file").addEventListener("change",function(){
  var f=this.files&&this.files[0];if(!f)return;
@@ -446,8 +560,55 @@ document.getElementById("pr-save").onclick=function(){
  getProfileUser().then(function(id){return fetch(SB_URL+"/rest/v1/profiles?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:profileHeaders(),body:JSON.stringify({display_name:nm,username:un})})}).then(function(r){if(!r.ok)return r.json().then(function(e){throw e});return r.json()}).then(function(rows){if(!rows||!rows.length)throw new Error("update");currentProfile=rows[0];showProfile();profileMsg("اتحفظت بياناتك بنجاح")}).catch(function(e){var m=String(e&& (e.message||e.details)||"");profileMsg(/duplicate|unique/i.test(m)?"اسم المستخدم ده مستخدم بالفعل، اختار اسم تاني":"مقدرناش نحفظ التعديلات. اتأكد من البيانات وحاول تاني")}).then(function(){profileBusy=false;b.disabled=false});
 };
 document.getElementById("pr-reload").onclick=loadProfile;
+function drawAdmin(){
+ var q=document.getElementById("ad-search").value.trim().toLowerCase();
+ var rows=adPlayers.filter(function(p){return (nameOf(p)+" "+(p.username||"")+" "+(p.email||"")).toLowerCase().indexOf(q)>-1});
+ document.getElementById("ad-list").innerHTML=rows.map(function(p){
+  return '<div class="pcard"><span class="plink">'+who(p,p.email)+'</span><span class="meta">'+(+p.matches)+' ماتشات - '+(+p.goals)+' أهداف - '+(+p.assists)+' أسيستات</span><button class="btn ghost" data-p="'+esc(p.id)+'">تعديل الإحصائيات</button></div>'}).join("")||'<div class="empty">'+(q?"مفيش حساب مطابق.":"لسه مفيش حسابات.")+'</div>';
+}
+function loadAdmin(){
+ var box=document.getElementById("ad-list");if(!adPlayers.length)box.innerHTML='<div class="empty">جاري التحميل...</div>';
+ return rpc("yl_admin_players").then(function(r){if(!sess)return;adPlayers=r;drawAdmin()}).catch(function(){box.innerHTML='<div class="empty">مقدرناش نحمّل الحسابات. افتح التبويب تاني.</div>'});
+}
+function fillEd(){
+ var add=edMode==="add";
+ document.getElementById("ed-modes").querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.m===edMode)});
+ document.getElementById("ed-hint").textContent=add?"اكتب اللي اللاعب عمله في الماتش، وهيتزوّد على إجماليه ويدخل في تصنيف الأسبوع والشهر حسب التاريخ. لو غلطت، اكتب نفس الأرقام بالسالب وبنفس التاريخ.":"اكتب الإجمالي الصح. ده بيغيّر ملف اللاعب وتصنيف الإجمالي بس، ومش بيأثر على الأسبوع والشهر.";
+ document.getElementById("ed-date-box").style.display=add?"":"none";
+ document.getElementById("ed-matches").value=add?1:edP.matches;
+ document.getElementById("ed-goals").value=add?0:edP.goals;
+ document.getElementById("ed-assists").value=add?0:edP.assists;
+}
+function openEd(p){
+ edP=p;edMode="add";
+ var today=iso(new Date()),d=document.getElementById("ed-date");d.max=today;d.value=today;
+ document.getElementById("ed-name").textContent=nameOf(p);
+ document.getElementById("ed").style.display="";fillEd();
+ document.getElementById("ed").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function closeEd(){edP=null;document.getElementById("ed").style.display="none"}
+document.getElementById("a-tabs").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;showTab(b.dataset.t);if(b.dataset.t==="players")loadAdmin()});
+document.getElementById("ed-modes").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b||!edP)return;edMode=b.dataset.m;fillEd()});
+document.getElementById("ad-list").addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(!b||edBusy)return;var p=adPlayers.filter(function(x){return x.id===b.dataset.p})[0];if(p)openEd(p)});
+document.getElementById("ad-search").oninput=drawAdmin;
+document.getElementById("pl-search").oninput=drawPlayers;
+document.getElementById("ed-close").onclick=closeEd;
+document.getElementById("ed-save").onclick=function(){
+ if(!edP||edBusy)return;
+ var v=["matches","goals","assists"].map(function(k){var s=document.getElementById("ed-"+k).value;return s===""?NaN:Number(s)});
+ if(!v.every(Number.isInteger)){toast("اكتب أرقام صحيحة في الخانات التلاتة");return}
+ var a={p_user:edP.id,p_matches:v[0],p_goals:v[1],p_assists:v[2]},fn="yl_admin_set_stats";
+ if(edMode==="add"){fn="yl_admin_add_stats";a.p_date=document.getElementById("ed-date").value;if(!a.p_date){toast("اختار التاريخ");return}}
+ var b=this;edBusy=true;b.disabled=true;
+ rpc(fn,a).then(function(r){
+  if(r==="ok"){toast("اتحفظت إحصائيات "+nameOf(edP||{}));closeEd();return loadAdmin()}
+  toast(ERR[r]||"حصلت مشكلة، حاول تاني");
+ }).catch(expired).then(function(){edBusy=false;b.disabled=false});
+};
 upd();
-renderRank("w");route();(sess?refresh().catch(logout):Promise.resolve()).then(load);
+if(sess)ready=refresh().catch(softLogout);
+route();
+ready.then(function(){checkAdmin();return load()});
 </script>
 </body>
 </html>
