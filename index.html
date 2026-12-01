@@ -86,7 +86,7 @@ footer{padding:28px 0;background:var(--red);color:#fff;font-size:14px;margin-top
 <body>
 <header><div class="wrap">
 <a class="logo" href="#home"><svg viewBox="0 0 44 52" aria-hidden="true"><path d="M3 3h38v26c0 11-8 18-19 21C11 47 3 40 3 29z" fill="currentColor"/><circle cx="22" cy="25" r="9" fill="#fff"/></svg>يلا لعب</a>
-<nav><a href="#home" id="n-home">الرئيسية</a><a href="#rank" id="n-rank">التصنيف</a></nav>
+<nav><a href="#home" id="n-home">الرئيسية</a><a href="#rank" id="n-rank">التصنيف</a><a href="#login" id="n-login">دخول</a></nav>
 </div></header>
 
 <main>
@@ -101,11 +101,7 @@ footer{padding:28px 0;background:var(--red);color:#fff;font-size:14px;margin-top
 <section id="matches"><div class="wrap">
 <h2>ماتشات الشهداء</h2>
 <p class="sub">كل دايرة مكان في الماتش. الدايرة المليانة اتحجزت.</p>
-<div class="namebox">
-<label for="name">اسمك (الاسم الأول أو اللقب)</label>
-<input id="name" maxlength="40" placeholder="مثلاً: أحمد" autocomplete="nickname">
-<small>الأسماء بتظهر لكل اللاعبين. متكتبش رقم موبايلك أو بيانات خاصة.</small>
-</div>
+<p class="sub">لازم يكون عندك حساب عشان تحجز، واسمك بيظهر لباقي اللاعبين.</p>
 <div class="chips" id="chips">
 <button class="chip" data-d="all" aria-pressed="true">الكل</button>
 <button class="chip" data-d="0" aria-pressed="false">النهارده</button>
@@ -143,14 +139,23 @@ footer{padding:28px 0;background:var(--red);color:#fff;font-size:14px;margin-top
 <div class="prize"><b>الجايزة:</b> أفضل لاعب في الأسبوع وأفضل لاعب في الشهر بياخدوا جوايز من المنصة والرعاة.</div>
 </div></section>
 </div>
+<div class="page" id="p-login">
+<section><div class="wrap">
+<h2 id="l-title">دخول</h2>
+<div id="l-form" class="create">
+<label id="l-nm" style="display:none">اسمك (الاسم الأول أو اللقب)<input id="l-name" maxlength="40"></label>
+<label>الإيميل<input id="l-email" type="email" autocomplete="username"></label>
+<label>كلمة المرور (6 حروف على الأقل)<input id="l-pass" type="password" autocomplete="current-password"></label>
+<button class="btn" id="l-go">دخول</button>
+<button class="btn ghost" id="l-sw">معنديش حساب، سجّل</button>
+</div>
+<div id="l-me" style="display:none"><p class="sub" id="l-hi"></p><button class="btn ghost" id="l-out">تسجيل خروج</button></div>
+</div></section>
+</div>
 <div class="page" id="p-admin">
 <section><div class="wrap">
 <h2>لوحة الإدارة</h2>
-<div id="a-login" class="create">
-<label>الإيميل<input id="a-email" type="email" autocomplete="username"></label>
-<label>كلمة المرور<input id="a-pass" type="password" autocomplete="current-password"></label>
-<button class="btn" id="a-in">دخول</button>
-</div>
+<div id="a-login"><p class="sub">سجّل دخول بحساب الإدارة الأول.</p><a class="btn" href="#login">دخول</a></div>
 <div id="a-panel" style="display:none">
 <p class="sub">إضافة ماتش جديد</p>
 <div class="create">
@@ -164,7 +169,7 @@ footer{padding:28px 0;background:var(--red);color:#fff;font-size:14px;margin-top
 </div>
 <h3 style="margin:28px 0 12px">الماتشات الحالية</h3>
 <div class="list" id="a-list"></div>
-<p style="margin-top:16px"><button class="btn ghost" id="a-out">تسجيل خروج</button></p>
+
 </div>
 </div></section>
 </div>
@@ -180,12 +185,13 @@ var rank={
 w:[["أحمد سمير",4,7,2],["محمود علي",3,5,3],["عمر خالد",4,4,4],["يوسف حسن",2,3,5],["كريم مصطفى",3,3,1]],
 m:[["محمود علي",12,15,11],["أحمد سمير",14,21,7],["عمر خالد",15,13,9],["يوسف حسن",10,9,12],["كريم مصطفى",11,8,6]]
 };
-var ERR={full:"الماتش كامل",duplicate:"الاسم ده محجوز في الماتش ده بالفعل",invalid_name:"اكتب اسمك (من حرفين لـ 40 حرف)",invalid_date:"التاريخ ده مش متاح",invalid_venue:"الملعب مش صحيح",invalid_price:"السعر مش صحيح",not_found:"الماتش مش موجود",invalid_cap:"عدد اللاعبين مش صحيح",cap_too_low:"عدد اللاعبين أقل من الحجوزات الحالية"};
+var ERR={full:"الماتش كامل",duplicate:"الاسم ده محجوز في الماتش ده بالفعل",invalid_name:"اكتب اسمك (من حرفين لـ 40 حرف)",invalid_date:"التاريخ ده مش متاح",invalid_venue:"الملعب مش صحيح",invalid_price:"السعر مش صحيح",not_found:"الماتش مش موجود",login_required:"سجّل دخول الأول",invalid_cap:"عدد اللاعبين مش صحيح",cap_too_low:"عدد اللاعبين أقل من الحجوزات الحالية"};
 var matches=[],players={},filter="all",busy=false,mem={};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||mem[k]||null;localStorage.setItem(k,v)}catch(e){if(v!==undefined)mem[k]=v;else return mem[k]||null}}
 function tok(){var t=ls("yl_t");if(!t){t=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));ls("yl_t",t)}return t}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function rpc(fn,args){return fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(args||{})}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
+function hdr(){var h={"apikey":SB_KEY,"Content-Type":"application/json"};if(adm)h.Authorization="Bearer "+adm;return h}
+function rpc(fn,args){return fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:hdr(),body:JSON.stringify(args||{})}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
 function toast(s){var e=document.getElementById("toast");e.textContent=s;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("show")},2600)}
 function fmt(t){var a=t.split(":"),h=+a[0],s=h>=12?"م":"ص";h=h%12||12;return h+":"+a[1]+" "+s}
 function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
@@ -196,10 +202,11 @@ function needName(){var n=nameVal();if(n.length<2){toast("اكتب اسمك ال
 
 function load(){
  return Promise.all([rpc("get_matches"),rpc("get_players",{p_token:tok()})]).then(function(r){
-  matches=r[0];players={};
+  load.r=0;matches=r[0];players={};
   r[1].forEach(function(p){(players[p.match_id]=players[p.match_id]||[]).push(p)});
   render();
  }).catch(function(){
+  if(adm&&!load.r){load.r=1;return refresh().then(load,function(){logout();return load()})}
   document.getElementById("list").innerHTML='<div class="empty">مقدرناش نحمّل الماتشات. اتأكد من النت وحاول تاني.<br><br><button class="btn ghost" id="retry">حاول تاني</button></div>';
  });
 }
@@ -226,11 +233,12 @@ function renderRank(k){
   return '<tr'+(i===0?' class="first"':'')+'><td>'+(i+1)+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join("");
 }
 function route(){
- var h=location.hash,r=h==="#rank"?"rank":h==="#admin"?"admin":"home";
+ var h=location.hash,r=h==="#rank"?"rank":h==="#admin"?"admin":h==="#login"?"login":"home";
  document.getElementById("p-home").classList.toggle("on",r==="home");
  document.getElementById("p-rank").classList.toggle("on",r==="rank");
  document.getElementById("p-admin").classList.toggle("on",r==="admin");
- ["home","rank"].forEach(function(n){var a=document.getElementById("n-"+n);if(n===r)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ document.getElementById("p-login").classList.toggle("on",r==="login");
+ ["home","rank","login"].forEach(function(n){var a=document.getElementById("n-"+n);if(n===r)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  window.scrollTo(0,0);
 }
 function act(p,okMsg){
@@ -246,9 +254,9 @@ document.getElementById("list").addEventListener("click",function(e){
  if(e.target.id==="retry"){load();return}
  var b=e.target.closest("button[data-id]");if(!b)return;
  var id=b.dataset.id;
- if(b.dataset.mine==="1"){act(rpc("cancel_booking",{p_match:id,p_token:tok()}).then(function(){return"ok"}),"اتلغى حجزك");return}
- var n=needName();if(!n)return;
- act(rpc("book_match",{p_match:id,p_name:n,p_token:tok()}),"اتحجز مكانك. نشوفك في الملعب!");
+ if(b.dataset.mine==="1"){act(Promise.all([rpc("cancel_booking",{p_match:id,p_token:tok()}),adm?rpc("cancel_booking_auth",{p_match:id}):0]).then(function(){return"ok"}),"اتلغى حجزك");return}
+ if(!adm){toast("سجّل دخول الأول عشان تحجز");location.hash="#login";return}
+ act(rpc("book_match_auth",{p_match:id}),"اتحجز مكانك. نشوفك في الملعب!");
 });
 document.getElementById("chips").addEventListener("click",function(e){
  var b=e.target.closest(".chip");if(!b)return;
@@ -261,18 +269,50 @@ document.getElementById("rtabs").addEventListener("click",function(e){
  this.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b)});
  renderRank(b.dataset.r);
 });
-document.getElementById("name").value=ls("yl_name")||"";
 setInterval(function(){if(!document.hidden&&!busy&&location.hash!=="#rank")load()},30000);
-var adm=null;
+var adm=null,sess=null,signup=false;
 function aShow(){var on=!!adm;document.getElementById("a-login").style.display=on?"none":"";document.getElementById("a-panel").style.display=on?"":"none"}
-function arpc(fn,args){return fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+adm,"Content-Type":"application/json"},body:JSON.stringify(args)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
-document.getElementById("a-in").onclick=function(){
- fetch(SB_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:document.getElementById("a-email").value.trim(),password:document.getElementById("a-pass").value})})
- .then(function(r){return r.json()}).then(function(d){
-  if(d.access_token){adm=d.access_token;document.getElementById("a-pass").value="";aShow();toast("اتفتحت لوحة الإدارة")}
-  else toast("الإيميل أو كلمة المرور غلط")}).catch(function(){toast("مشكلة في الاتصال")});
+function arpc(fn,args){return rpc(fn,args)}
+function auth(path,body){return fetch(SB_URL+"/auth/v1/"+path,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+function upd(){
+ var on=!!sess;
+ document.getElementById("n-login").textContent=on?(sess.name||"حسابي"):"دخول";
+ document.getElementById("l-form").style.display=on?"none":"";
+ document.getElementById("l-me").style.display=on?"":"none";
+ document.getElementById("l-title").textContent=on?"حسابي":(signup?"حساب جديد":"دخول");
+ if(on)document.getElementById("l-hi").textContent="أهلاً "+(sess.name||"")+" ("+sess.email+")";
+ aShow();
+}
+function saveSess(d){
+ var u=d.user||{};
+ sess={access_token:d.access_token,refresh_token:d.refresh_token,name:(u.user_metadata&&u.user_metadata.display_name)||"",email:u.email||""};
+ adm=sess.access_token;ls("yl_s",JSON.stringify(sess));upd();
+}
+function logout(){sess=null;adm=null;try{localStorage.removeItem("yl_s")}catch(e){}mem.yl_s=null;upd()}
+function refresh(){return auth("token?grant_type=refresh_token",{refresh_token:sess.refresh_token}).then(function(d){if(d.access_token)saveSess(d);else throw new Error("x")})}
+function authMsg(d){var m=(d.msg||d.error_description||d.message||"")+"";
+ return /Invalid login/i.test(m)?"الإيميل أو كلمة المرور غلط":/already/i.test(m)?"الإيميل ده مسجّل قبل كده":/at least|weak|password/i.test(m)?"كلمة المرور لازم 6 حروف على الأقل":/rate|limit/i.test(m)?"حاولت كتير، استنى شوية":/confirm/i.test(m)?"أكّد الإيميل الأول":"حصلت مشكلة، حاول تاني"}
+document.getElementById("l-sw").onclick=function(){
+ signup=!signup;
+ document.getElementById("l-nm").style.display=signup?"":"none";
+ document.getElementById("l-go").textContent=signup?"سجّل حسابي":"دخول";
+ this.textContent=signup?"عندي حساب":"معنديش حساب، سجّل";
+ document.getElementById("l-title").textContent=signup?"حساب جديد":"دخول";
 };
-document.getElementById("a-out").onclick=function(){adm=null;aShow()};
+document.getElementById("l-go").onclick=function(){
+ var em=document.getElementById("l-email").value.trim(),pw=document.getElementById("l-pass").value,nm=document.getElementById("l-name").value.trim();
+ if(!em||!pw){toast("اكتب الإيميل وكلمة المرور");return}
+ if(signup&&nm.length<2){toast("اكتب اسمك (حرفين على الأقل)");return}
+ var p=signup?auth("signup",{email:em,password:pw,data:{display_name:nm}}):auth("token?grant_type=password",{email:em,password:pw});
+ p.then(function(d){
+  if(d.access_token){saveSess(d);document.getElementById("l-pass").value="";toast(signup?"اتعمل حسابك":"أهلاً بيك");location.hash="#home";load()}
+  else if(signup&&d.id){toast("اتبعتلك إيميل تأكيد. أكّده وبعدين سجّل دخول")}
+  else toast(authMsg(d));
+ }).catch(function(){toast("مشكلة في الاتصال")});
+};
+document.getElementById("l-out").onclick=function(){logout();toast("اتسجّل خروجك");load()};
+try{var raw=ls("yl_s");if(raw){sess=JSON.parse(raw);adm=sess&&sess.access_token||null}}catch(e){sess=null}
+setInterval(function(){if(sess)refresh().catch(logout)},50*60000);
 var editId=null;
 function setEdit(m){
  editId=m?m.id:null;
@@ -290,7 +330,7 @@ function renderAdmin(){
  b.innerHTML=matches.length?matches.map(function(m){
   return '<article class="match"><div class="top"><h3>'+esc(m.venue)+'</h3><span class="meta">'+esc(dayLabel(m.play_date))+" - "+fmt(m.play_time)+'</span></div><div class="foot"><span class="meta">'+m.booked+" من "+m.capacity+" - "+m.price+' جنيه</span><span><button class="btn ghost" data-e="'+esc(m.id)+'">تعديل</button> <button class="btn" data-x="'+esc(m.id)+'">حذف</button></span></div></article>'}).join(""):'<div class="empty">مفيش ماتشات جاية.</div>';
 }
-function expired(){toast("الجلسة خلصت، سجّل دخول تاني");adm=null;aShow()}
+function expired(){toast("الجلسة خلصت، سجّل دخول تاني");logout()}
 document.getElementById("a-list").addEventListener("click",function(e){
  var be=e.target.closest("[data-e]"),bx=e.target.closest("[data-x]");
  var id=be?be.dataset.e:bx?bx.dataset.x:null;if(!id)return;
@@ -312,8 +352,8 @@ document.getElementById("a-add").onclick=function(){
   else toast(r==="forbidden"?"الحساب ده مش إدارة":(ERR[r]||"حصلت مشكلة"))
  }).catch(expired);
 };
-aShow();
-renderRank("w");route();load();
+upd();
+renderRank("w");route();(sess?refresh().catch(logout):Promise.resolve()).then(load);
 </script>
 </body>
 </html>
